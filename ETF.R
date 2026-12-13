@@ -15,7 +15,7 @@ N_paths <- 10000
 
 Z <- matrix(rnorm(months * N_paths), nrow = months)
 
-X_paths <- exp(mu - sigma^2 / 2 + sigma * Z)# We assume that yearly returns a log_normal distributed. We want that E[log X]=log(1+X).
+X_paths <- exp(mu - sigma^2 / 2 + sigma * Z) # We assume that returns a log_normal distributed. We want that E[log X]=log(1+cagr).
 
 
 threshold <- 0.25 # Drawdown threshold for the constraint
@@ -74,7 +74,7 @@ cat("Estimated drawdown probability:",
 
 library(readxl)
 
-data <- read_excel("C:/Users/Aaron/source/repos/Monte-Carlo-Methods-for-Optimal-Capital-Allocation-under-Uncertainty/historyIndex.xls",skip=7, col_names=c("date","level"))
+data <- read_excel("historyIndex.xls",skip=7, col_names=c("date","level"))
 
 prices <- as.numeric(data$level)
 data <- data[!is.na(prices), ]

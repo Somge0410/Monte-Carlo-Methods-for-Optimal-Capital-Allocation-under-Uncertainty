@@ -12,7 +12,7 @@ wins <- matrix(
 )
 
 analyze <- function(f) {
-  returns <- ifelse(wins == 1, 1 + 1.8*f, 1 - f)
+  returns <- ifelse(wins == 1, 1 + 1.1*f, 1 - f)
 
   # Wealth evolution, starting at 1
   wealth <- rbind(1, apply(returns, 2, cumprod))
